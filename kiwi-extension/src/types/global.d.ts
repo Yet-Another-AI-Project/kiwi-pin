@@ -1,0 +1,6 @@
+/// <reference types="chrome" />
+
+export {};
+
+
+

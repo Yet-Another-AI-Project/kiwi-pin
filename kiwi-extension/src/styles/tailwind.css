@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    font-family: theme('fontFamily.sans');
+    background-color: theme('colors.surface.base');
+    color: theme('colors.text.primary');
+  }
+
+  body {
+    @apply bg-surface-base text-text-primary antialiased;
+  }
+
+  ::selection {
+    background: rgba(136, 192, 106, 0.28);
+    color: theme('colors.text.primary');
+  }
+}
+
+@layer components {
+  .kiwi-card {
+    @apply rounded-2xl border border-border-muted bg-surface-card shadow-inner-card transition duration-200 ease-gentle-out hover:border-kiwi-primary/40;
+  }
+
+  .kiwi-card--interactive {
+    @apply hover:-translate-y-0.5 hover:shadow-soft;
+  }
+@layer utilities {
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+  .kiwi-button-primary {
+    @apply inline-flex h-10 items-center justify-center rounded-xl bg-kiwi-primary px-4 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(136,192,106,0.35)] transition duration-200 ease-gentle-out hover:bg-kiwi-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kiwi-primary/40 active:scale-[0.99];
+  }
+
+  .kiwi-button-secondary {
+    @apply inline-flex h-10 items-center justify-center rounded-xl border border-border-muted bg-white px-4 text-sm font-semibold text-text-primary shadow-inner-card transition duration-200 ease-gentle-out hover:border-kiwi-primary/60 hover:text-kiwi-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kiwi-primary/30 active:scale-[0.99];
+  }
+
+  .kiwi-button-ghost {
+    @apply inline-flex h-10 items-center justify-center rounded-xl px-3 text-sm font-semibold text-text-secondary transition duration-200 ease-gentle-out hover:bg-surface-subtle hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kiwi-primary/30;
+  }
+
+  .kiwi-chip {
+    @apply inline-flex items-center rounded-full border border-border-muted bg-surface-subtle px-3 py-1 text-xs font-medium text-text-secondary;
+  }
+
+  .kiwi-input {
+    @apply h-10 w-full rounded-xl border border-border-muted bg-white px-3 text-sm text-text-primary placeholder:text-text-secondary/70 shadow-inner-card transition duration-200 ease-gentle-out focus:border-kiwi-primary focus:outline-none focus:ring-2 focus:ring-kiwi-primary/20;
+  }
+
+  .kiwi-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4.66699 6L8.00033 9.33333L11.3337 6' stroke='%236B6B6B' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px 16px;
+    padding-right: 40px;
+    @apply h-10 w-full rounded-xl border border-border-muted bg-white px-3 text-sm text-text-primary shadow-inner-card transition duration-200 ease-gentle-out focus:border-kiwi-primary focus:outline-none focus:ring-2 focus:ring-kiwi-primary/20;
+  }
+
+  .kiwi-section {
+    @apply kiwi-card p-6 md:p-8;
+  }
+
+  .kiwi-radio {
+    @apply relative h-4 w-4 appearance-none rounded-full border border-border-muted transition duration-200 ease-gentle-out;
+  }
+
+  .kiwi-radio:checked {
+    @apply border-kiwi-primary bg-kiwi-primary/10;
+  }
+
+  .kiwi-radio::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: transparent;
+    transition: background 0.2s ease;
+  }
+
+  .kiwi-radio:checked::after {
+    background: theme('colors.kiwi.primary');
+  }
+
+  .kiwi-radio:focus-visible {
+    @apply outline-none ring-2 ring-kiwi-primary/30;
+  }
+}

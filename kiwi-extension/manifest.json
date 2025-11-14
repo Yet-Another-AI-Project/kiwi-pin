@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Kiwi Pin",
+  "description": "收藏并解析小红书旅游攻略，将地点信息同步到地图中辅助行程规划。",
+  "version": "0.1.0",
+  "action": {
+    "default_popup": "src/pages/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon_16.png",
+      "32": "icons/icon_32.png",
+      "48": "icons/icon_48.png",
+      "128": "icons/icon_128.png"
+    }
+  },
+  "options_page": "src/pages/options/index.html",
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon_16.png",
+    "32": "icons/icon_32.png",
+    "48": "icons/icon_48.png",
+    "128": "icons/icon_128.png"
+  },
+  "permissions": [
+    "storage",
+    "downloads",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.xiaohongshu.com/*",
+    "https://maps.googleapis.com/*",
+    "https://api.mapbox.com/*",
+    "https://events.mapbox.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.xiaohongshu.com/explore*", "https://www.xiaohongshu.com/search_result*"],
+      "js": ["content/index.js"],
+      "css": ["content/style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*",
+        "icons/*",
+        "content/style.css"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
+

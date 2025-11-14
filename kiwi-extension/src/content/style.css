@@ -1,0 +1,363 @@
+:host {
+  all: initial;
+}
+
+:host,
+:host * {
+  box-sizing: border-box;
+}
+
+.kiwi-pin-container {
+  font-family: 'SF Pro Display', 'SF Pro Text', 'Source Sans Pro', Inter, system-ui, sans-serif;
+  color: #1f1f1f;
+  pointer-events: none;
+}
+
+.kiwi-pin-fab {
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: top 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    left 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    right 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+.kiwi-pin-fab--dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.kiwi-pin-fab__button {
+  all: unset;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e0e3e7;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(31, 41, 55, 0.12);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kiwi-pin-fab--docked .kiwi-pin-fab__button {
+  height: 44px;
+  border-radius: 999px;
+  padding: 0 10px;
+  justify-content: center;
+  gap: 10px;
+}
+
+.kiwi-pin-fab--docked.kiwi-pin-fab--dock-right .kiwi-pin-fab__button {
+  border-radius: 22px 0 0 22px;
+  padding-left: 12px;
+}
+
+.kiwi-pin-fab--docked.kiwi-pin-fab--dock-left .kiwi-pin-fab__button {
+  border-radius: 0 22px 22px 0;
+  padding-right: 12px;
+}
+
+.kiwi-pin-fab--dragging .kiwi-pin-fab__button {
+  cursor: grabbing;
+  transform: scale(1.03);
+  box-shadow: 0 22px 48px rgba(31, 41, 55, 0.16);
+}
+
+.kiwi-pin-fab__button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 24px 56px rgba(31, 41, 55, 0.16);
+}
+
+.kiwi-pin-fab__button:active {
+  transform: scale(0.98);
+}
+
+.kiwi-pin-fab__logo {
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.18));
+}
+
+.kiwi-pin-fab--docked .kiwi-pin-fab__logo {
+  width: 24px;
+  height: 24px;
+}
+
+.kiwi-pin-fab__indicator {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  background: #88c06a;
+  box-shadow: 0 2px 6px rgba(136, 192, 106, 0.4);
+}
+
+.kiwi-pin-fab--dock-left .kiwi-pin-fab__indicator {
+  right: auto;
+  left: 6px;
+}
+
+.kiwi-pin-fab--disabled .kiwi-pin-fab__indicator {
+  background: #ff6b6b;
+  box-shadow: 0 2px 6px rgba(255, 107, 107, 0.35);
+}
+
+.kiwi-pin-fab--disabled .kiwi-pin-fab__button {
+  border-color: #d6dae0;
+  box-shadow: 0 10px 28px rgba(148, 163, 184, 0.2);
+}
+
+.kiwi-pin-fab__menu {
+  position: absolute;
+  top: 50%;
+  min-width: 220px;
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(224, 227, 231, 0.8);
+  box-shadow: 0 22px 48px rgba(31, 41, 55, 0.14);
+  backdrop-filter: blur(16px);
+  color: #1f1f1f;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: translateY(-50%) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kiwi-pin-fab__menu--visible {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.kiwi-pin-fab--dock-right .kiwi-pin-fab__menu {
+  right: calc(100% + 20px);
+  transform-origin: center right;
+  text-align: right;
+}
+
+.kiwi-pin-fab--dock-left .kiwi-pin-fab__menu {
+  left: calc(100% + 20px);
+  transform-origin: center left;
+  text-align: left;
+}
+
+.kiwi-pin-fab__menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 12px;
+  color: #1f1f1f;
+}
+
+.kiwi-pin-fab__menu-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kiwi-pin-fab__menu-badge {
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: rgba(136, 192, 106, 0.16);
+  color: #5d8a46;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kiwi-pin-fab__menu-settings {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(247, 248, 250, 0.9);
+  color: #76808f;
+  cursor: pointer;
+  transition: background 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kiwi-pin-fab__menu-settings:hover {
+  background: rgba(136, 192, 106, 0.16);
+  color: #5d8a46;
+}
+
+.kiwi-pin-fab__menu-settings:focus-visible {
+  outline: 2px solid rgba(136, 192, 106, 0.4);
+  outline-offset: 2px;
+}
+
+.kiwi-pin-fab__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.kiwi-pin-fab__section:not(:last-child) {
+  border-bottom: 1px solid rgba(224, 227, 231, 0.6);
+}
+
+.kiwi-pin-fab__menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.kiwi-pin-fab__menu button {
+  all: unset;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1f1f1f;
+  border: 1px solid rgba(224, 227, 231, 0.8);
+  transition: background 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kiwi-pin-fab__menu button:hover {
+  border-color: rgba(136, 192, 106, 0.5);
+  background: rgba(136, 192, 106, 0.08);
+  color: #5d8a46;
+  transform: translateY(-1px);
+}
+
+.kiwi-pin-fab__menu button:active {
+  transform: translateY(0);
+}
+
+.kiwi-pin-detail-btn-wrapper {
+  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2147483647;
+}
+
+.kiwi-pin-detail-btn {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #88c06a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  box-shadow: 0 12px 24px rgba(136, 192, 106, 0.35);
+  cursor: pointer;
+  position: relative;
+  z-index: 2147483647;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kiwi-pin-detail-btn:hover {
+  transform: translateY(-1px);
+  background: #7ab05a;
+  box-shadow: 0 16px 32px rgba(136, 192, 106, 0.4);
+}
+
+.kiwi-pin-detail-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 16px rgba(136, 192, 106, 0.3);
+  filter: brightness(0.95);
+}
+
+.kiwi-pin-detail-btn:focus-visible {
+  outline: 2px solid rgba(136, 192, 106, 0.45);
+  outline-offset: 3px;
+}
+
+.kiwi-pin-detail-tooltip {
+  position: fixed;
+  background: rgba(15, 23, 42, 0.95);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+  transform: translateX(-50%) translateY(4px);
+  z-index: 2147483647 !important;
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kiwi-pin-detail-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid rgba(15, 23, 42, 0.95);
+}
+
+.kiwi-pin-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 120px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f1f1f;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(224, 227, 231, 0.9);
+  box-shadow: 0 22px 48px rgba(31, 41, 55, 0.16);
+  font-size: 13px;
+  z-index: 2147483647;
+  animation: kiwi-pin-fade-in 0.2s ease-out;
+}
+
+@keyframes kiwi-pin-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
